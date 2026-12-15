@@ -35,14 +35,11 @@ def merge(nums1, m, nums2, n):
             nums1[current_index] = nums2[r]
             r -= 1
         current_index -= 1
-    while l >= 0:
-        nums1[current_index] = nums1[l]
-        l -= 1
-        current_index -= 1
     while r >= 0:
         nums1[current_index] = nums2[r]
         r -= 1
         current_index -= 1
+    return nums1
 
 
 def main():
@@ -51,3 +48,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# The inital gap is n so when the main loop finishes, we are left with two possibilities:
+# 1. The items in nums2 has run out, that means that the gap is 0 and since nums1 is m + n, current_index is now equal to l so there is no need to copy or do anything
+# 2. The items in nums1 run out and nums2 remains so we go over the remaining gap and replace the nums1 items by looping with r.
