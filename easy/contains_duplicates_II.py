@@ -28,5 +28,5 @@ def contains_nearby_duplicate_hash(nums: list[int], k: int) -> bool:
     return False
 
 
-# Time: O(n^2)
+# Time: O(n)
 # Space: O(n)
